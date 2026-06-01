@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="reporte_venta" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="1fe9bd7b-b547-4114-a8e7-9c036b40939a">
+    <property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+    <property name="com.jaspersoft.studio.data.defaultdataadapter" value="Grupo2DB"/>
+    <parameter name="fechaI" class="java.lang.String"/>
+    <parameter name="fechaF" class="java.lang.String"/>
+    <parameter name="imagenurl" class="java.lang.String"/>
+    <queryString language="SQL">
+        <![CDATA[
+        SELECT
+         c.nombres,
+         strftime('%d/%m/%Y %H:%M:%S', v.fecha_generacion / 1000, 'unixepoch', 'localtime') AS fecha_formateada,
+         v.id_venta,
+         v.fecha_generacion AS fecha_gener,
+         v.igv,
+         v.id_venta AS num_doc,
+         v.subtotal AS preciobase,
+         v.total AS preciototal,
+         v.serie,
+         v.tipo_documento AS tipo_doc,
+         v.dni_ruc_cliente AS dniruc,
+         1 AS id_usuario
+        FROM minimarket_venta v
+         JOIN minimarket_cliente c ON c.dni_ruc = v.dni_ruc_cliente
+        WHERE date(v.fecha_generacion / 1000, 'unixepoch', 'localtime')
+         BETWEEN date( $P{fechaI} )
+         AND date($P{fechaF} )
+        ]]>
+    </queryString>
+    <field name="nombres" class="java.lang.Object"/>
+    <field name="fecha_formateada" class="java.lang.Object"/>
+    <field name="id_venta" class="java.lang.Object"/>
+    <field name="fecha_gener" class="java.lang.Object"/>
+    <field name="igv" class="java.lang.Object"/>
+    <field name="num_doc" class="java.lang.Object"/>
+    <field name="preciobase" class="java.lang.Object"/>
+    <field name="preciototal" class="java.lang.Object"/>
+    <field name="serie" class="java.lang.Object"/>
+    <field name="tipo_doc" class="java.lang.Object"/>
+    <field name="dniruc" class="java.lang.Object"/>
+    <field name="id_usuario" class="java.lang.Object"/>
+    <variable name="preciobase1" class="java.lang.Double" calculation="Sum">
+        <variableExpression><![CDATA[$F{preciobase}]]></variableExpression>
+    </variable>
+    <variable name="igv1" class="java.lang.Double" calculation="Sum">
+        <variableExpression><![CDATA[$F{igv}]]></variableExpression>
+    </variable>
+    <variable name="preciototal1" class="java.lang.Double" calculation="Sum">
+        <variableExpression><![CDATA[$F{preciototal}]]></variableExpression>
+    </variable>
+    <background>
+        <band splitType="Stretch"/>
+    </background>
+    <title>
+        <band height="30" splitType="Stretch">
+            <image>
+                <reportElement x="10" y="0" width="84" height="30" uuid="ce27ebf1-dfbd-498c-aa93-2c34e0607a84"/>
+                <imageExpression><![CDATA[$P{imagenurl}]]></imageExpression>
+            </image>
+            <staticText>
+                <reportElement x="207" y="0" width="140" height="17" uuid="05119882-71f9-4ae6-8905-3424234b08d1"/>
+                <textElement>
+                    <font fontName="Arial Black"/>
+                </textElement>
+                <text><![CDATA[Reporte de Ventas]]></text>
+            </staticText>
+        </band>
+    </title>
+    <pageHeader>
+        <band height="20" splitType="Stretch">
+            <textField>
+                <reportElement x="164" y="0" width="100" height="20" uuid="7ad9d67c-4723-4b9e-a7b1-dd9515dc360b"/>
+                <textFieldExpression><![CDATA[$P{fechaI}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="264" y="0" width="40" height="20" uuid="57d91885-f1d7-4994-b146-d5b56dda53ae"/>
+                <text><![CDATA[entre]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="294" y="0" width="100" height="20" uuid="f47754ef-45ca-4ea0-a40b-80b6fdb63864"/>
+                <textFieldExpression><![CDATA[$P{fechaF}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageHeader>
+    <columnHeader>
+        <band height="20" splitType="Stretch">
+            <staticText>
+                <reportElement x="81" y="0" width="69" height="20" uuid="ecdae599-3d27-4e27-8d87-cfb747364714"/>
+                <text><![CDATA[DNI/RUC]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="150" y="0" width="130" height="20" uuid="09e1c120-d4d9-49a4-b8fe-1056e7ea5e8a"/>
+                <text><![CDATA[Nombre/Razon Social]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="280" y="0" width="80" height="20" uuid="3f26798a-3e9d-4618-a5c6-a1a48c0592fd"/>
+                <text><![CDATA[Precio Base]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="360" y="0" width="66" height="20" uuid="af2e64f8-4f95-418d-8d78-705237e88690"/>
+                <text><![CDATA[IGV]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="426" y="0" width="100" height="20" uuid="dc3eb9a0-f821-41e6-b631-79af3a98da63"/>
+                <text><![CDATA[Precio Total]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+    <detail>
+        <band height="20" splitType="Stretch">
+            <textField>
+                <reportElement x="80" y="0" width="70" height="20" uuid="7e10cec2-f800-469f-beca-be2ee7141b1f"/>
+                <textFieldExpression><![CDATA[$F{dniruc}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="150" y="0" width="130" height="20" uuid="5feb40d2-36ff-4838-864d-b7ba0fe34114"/>
+                <textFieldExpression><![CDATA[$F{nombres}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="280" y="0" width="80" height="20" uuid="ff0b343d-a936-4e01-9889-fa58ec11d4ac"/>
+                <textFieldExpression><![CDATA[$F{preciobase}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="360" y="0" width="66" height="20" uuid="cfc944b8-34ed-421d-8cd5-d1367354d986"/>
+                <textFieldExpression><![CDATA[$F{igv}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="426" y="0" width="100" height="20" uuid="f43de9f2-a4de-4b27-8c03-3a8e0e9a04fa"/>
+                <textFieldExpression><![CDATA[$F{preciototal}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+    <summary>
+        <band height="94" splitType="Stretch">
+            <line>
+                <reportElement x="330" y="2" width="196" height="1" uuid="925bbb78-4698-4289-948f-8bce733f245f"/>
+            </line>
+            <textField>
+                <reportElement x="430" y="3" width="96" height="22" uuid="a12e8eb1-e3e1-4ff5-857e-e699c2ce7263"/>
+                <textFieldExpression><![CDATA[$V{preciobase1}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="330" y="4" width="100" height="20" uuid="38189acc-f2aa-448b-b3f3-ec526dd689b1"/>
+                <text><![CDATA[Base Imponible S/.]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="330" y="25" width="100" height="15" uuid="7fe4f228-cfe0-4fbe-974f-d281ee519ced"/>
+                <text><![CDATA[IGV S/.]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="430" y="25" width="96" height="15" uuid="5709cba5-067f-441e-8411-e78703eb638a"/>
+                <textFieldExpression><![CDATA[$V{igv1}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="330" y="40" width="100" height="20" uuid="ef3afa3b-9cf6-4a26-93ea-e6c1d334f2f5"/>
+                <text><![CDATA[Precio Total S/.]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="430" y="40" width="96" height="20" uuid="4995f64b-8d2f-4cf5-bb5c-cc2960715183"/>
+                <textFieldExpression><![CDATA[$V{preciototal1}]]></textFieldExpression>
+            </textField>
+        </band>
+    </summary>
+</jasperReport>

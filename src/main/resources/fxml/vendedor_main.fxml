@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="bpVendedorMain" prefHeight="700.0" prefWidth="1200.0"
+            xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@../css/estilo_epico.css"
+            fx:controller="pe.edu.upeu.conceptos_poo.minimarket.Controladores.VendedorMainController">
+    <top>
+        <MenuBar fx:id="menuBarVendedor" BorderPane.alignment="CENTER">
+            <menus>
+                <Menu mnemonicParsing="false" text="Archivo">
+                    <items>
+                        <MenuItem mnemonicParsing="false" onAction="#abrirCambioClave" text="Cambiar Contraseña" />
+                        <SeparatorMenuItem />
+                        <MenuItem mnemonicParsing="false" onAction="#cerrarSesion" text="Cerrar Sesión" />
+                        <MenuItem mnemonicParsing="false" onAction="#salirAplicacion" text="Salir" />
+                    </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Caja">
+                    <items>
+                        <MenuItem mnemonicParsing="false" onAction="#abrirCaja" text="Apertura / Cierre" />
+                    </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Ventas">
+                    <items>
+                        <MenuItem mnemonicParsing="false" onAction="#abrirRegistroVenta" text="Registrar Venta (POS)" />
+                        <MenuItem mnemonicParsing="false" onAction="#abrirHistorialVentas" text="Historial de Ventas" />
+                        <MenuItem mnemonicParsing="false" onAction="#abrirBuscadorPrecios" text="Consulta Precios" />
+                    </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Clientes">
+                    <items>
+                        <MenuItem mnemonicParsing="false" onAction="#abrirGestionClientes" text="Gestión de Clientes" />
+                    </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Reportes">
+                    <items>
+                        <MenuItem mnemonicParsing="false" onAction="#abrirReporteVentas" text="Reporte de Ventas" />
+                    </items>
+                </Menu>
+                <Menu fx:id="menuEstilo" mnemonicParsing="false" text="Estilo" />
+                <Menu fx:id="menuIdioma" mnemonicParsing="false" text="Idioma" />
+            </menus>
+        </MenuBar>
+    </top>
+    <center>
+        <TabPane fx:id="tabPaneVendedor" tabClosingPolicy="ALL_TABS" BorderPane.alignment="CENTER" />
+    </center>
+</BorderPane>

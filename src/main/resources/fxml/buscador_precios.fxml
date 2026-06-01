@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="TOP_CENTER" spacing="20.0" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pe.edu.upeu.conceptos_poo.minimarket.Controladores.BuscadorPreciosController">
+    <padding><Insets bottom="20" left="20" right="20" top="20"/></padding>
+
+    <Label text="Consulta Rápida de Precios">
+        <font><Font name="System Bold" size="24.0"/></font>
+    </Label>
+
+    <TextField fx:id="txtBuscar" promptText="Escriba el nombre del producto o escanee código..." style="-fx-font-size: 16px;">
+        <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+    </TextField>
+
+    <TableView fx:id="tablaResultados" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colProducto" text="Producto" prefWidth="350.0"/>
+            <TableColumn fx:id="colCategoria" text="Categoría" prefWidth="150.0"/>
+            <TableColumn fx:id="colPrecio" text="Precio" prefWidth="120.0" style="-fx-alignment: CENTER-RIGHT; -fx-font-weight: bold;"/>
+            <TableColumn fx:id="colStock" text="Stock" prefWidth="100.0" style="-fx-alignment: CENTER;"/>
+        </columns>
+        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+    </TableView>
+
+    <HBox spacing="20.0" alignment="CENTER">
+        <Button text="Imprimir Lista" onAction="#imprimirLista" style="-fx-background-color: #007bff; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+        <Button text="Enviar Proforma por Correo" onAction="#enviarProforma" style="-fx-background-color: #17a2b8; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+    </HBox>
+</VBox>

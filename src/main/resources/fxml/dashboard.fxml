@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1100.0" stylesheets="@../css/estilo_epico.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pe.edu.upeu.conceptos_poo.minimarket.Controladores.DashboardController">
+    <children>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <content>
+                <VBox spacing="30.0">
+                    <padding>
+                        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+                    </padding>
+                    <children>
+                        <Label styleClass="label-header" text="PANEL DE CONTROL" />
+
+                        <HBox spacing="20.0">
+                            <children>
+                                <VBox alignment="CENTER_LEFT" prefHeight="120.0" prefWidth="280.0" spacing="5.0" style="-fx-background-color: linear-gradient(to right, #11998e, #38ef7d); -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 10, 0, 0, 5);">
+                                    <padding><Insets left="20.0" /></padding>
+                                    <children>
+                                        <Label text="Ventas de Hoy" textFill="WHITE"><font><Font size="16.0" /></font></Label>
+                                        <Label fx:id="lblTotalVentasHoy" text="S/ 0.00" textFill="WHITE"><font><Font name="System Bold" size="32.0" /></font></Label>
+                                    </children>
+                                </VBox>
+
+                                <VBox alignment="CENTER_LEFT" prefHeight="120.0" prefWidth="280.0" spacing="5.0" style="-fx-background-color: linear-gradient(to right, #cb2d3e, #ef473a); -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 10, 0, 0, 5);">
+                                    <padding><Insets left="20.0" /></padding>
+                                    <children>
+                                        <Label text="Prod. Bajo Stock" textFill="WHITE"><font><Font size="16.0" /></font></Label>
+                                        <Label fx:id="lblProductosBajoStock" text="0" textFill="WHITE"><font><Font name="System Bold" size="32.0" /></font></Label>
+                                    </children>
+                                </VBox>
+
+                                <VBox alignment="CENTER_LEFT" prefHeight="120.0" prefWidth="280.0" spacing="5.0" style="-fx-background-color: linear-gradient(to right, #2980B9, #6DD5FA); -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 10, 0, 0, 5);">
+                                    <padding><Insets left="20.0" /></padding>
+                                    <children>
+                                        <Label text="Compras de Hoy" textFill="WHITE"><font><Font size="16.0" /></font></Label>
+                                        <Label fx:id="lblTotalComprasHoy" text="S/ 0.00" textFill="WHITE"><font><Font name="System Bold" size="32.0" /></font></Label>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+
+                        <HBox spacing="20.0" prefHeight="400.0">
+                            <children>
+                                <BarChart fx:id="barChartVentas" styleClass="card-pane" title="Ventas Semanales" HBox.hgrow="ALWAYS" legendVisible="false">
+                                    <xAxis><CategoryAxis label="Día" tickLabelFill="WHITE" /></xAxis>
+                                    <yAxis><NumberAxis label="Monto (S/)" tickLabelFill="WHITE" /></yAxis>
+                                </BarChart>
+
+                                <PieChart fx:id="pieChartProductos" styleClass="card-pane" title="Inventario por Categoría" HBox.hgrow="ALWAYS" legendVisible="true" />
+                            </children>
+                        </HBox>
+
+                        <HBox spacing="20.0" prefHeight="400.0">
+                            <children>
+                                <BarChart fx:id="barChartCompras" styleClass="card-pane" title="Egresos Semanales" HBox.hgrow="ALWAYS">
+                                    <xAxis><CategoryAxis label="Día" tickLabelFill="WHITE" /></xAxis>
+                                    <yAxis><NumberAxis label="Monto (S/)" tickLabelFill="WHITE" /></yAxis>
+                                </BarChart>
+
+                                <BarChart fx:id="barChartComparativo" styleClass="card-pane" title="Balance: Ventas vs Compras" HBox.hgrow="ALWAYS">
+                                    <xAxis><CategoryAxis label="Día" tickLabelFill="WHITE" /></xAxis>
+                                    <yAxis><NumberAxis label="Monto (S/)" tickLabelFill="WHITE" /></yAxis>
+                                </BarChart>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </children>
+</AnchorPane>

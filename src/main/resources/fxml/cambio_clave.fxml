@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="CENTER" stylesheets="@../css/estilo_epico.css" spacing="15.0" prefHeight="400.0" prefWidth="400.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pe.edu.upeu.conceptos_poo.minimarket.Controladores.CambioClaveController">
+    <padding><Insets bottom="30.0" left="30.0" right="30.0" top="30.0" /></padding>
+    <Label text="Cambiar Contraseña">
+        <font><Font name="System Bold" size="20.0" /></font>
+    </Label>
+
+    <GridPane hgap="10.0" vgap="15.0">
+        <columnConstraints>
+            <ColumnConstraints minWidth="100.0" halignment="RIGHT"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Contraseña Actual:" GridPane.rowIndex="0" />
+        <PasswordField fx:id="txtPassActual" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="Nueva Contraseña:" GridPane.rowIndex="1" />
+        <PasswordField fx:id="txtPassNueva" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="Confirmar Nueva:" GridPane.rowIndex="2" />
+        <PasswordField fx:id="txtPassConfirmar" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+    </GridPane>
+
+    <Button onAction="#cambiarContrasena" text="Cambiar Contraseña" style="-fx-background-color: #007bff; -fx-text-fill: white; -fx-font-size: 14px;" prefWidth="200.0"/>
+    <Label fx:id="lblMensaje" wrapText="true" textAlignment="CENTER" />
+</VBox>

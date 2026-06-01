@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="600.0" prefWidth="800.0"  xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pe.edu.upeu.conceptos_poo.minimarket.Controladores.GestionUnidadesMedidaController">
+    <children>
+        <VBox layoutX="14.0" layoutY="14.0" spacing="10.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
+            <children>
+                <Label text="Gestionar Unidades de Medida">
+                    <font><Font name="System Bold" size="20.0" /></font>
+                </Label>
+                <HBox spacing="10.0" VBox.vgrow="ALWAYS">
+                    <children>
+                        <VBox spacing="15.0" style="-fx-border-color: #cccccc; -fx-border-radius: 5; -fx-background-color: #ffffff; -fx-background-radius: 5;" HBox.hgrow="NEVER" prefWidth="300.0">
+                            <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
+                            <children>
+                                <Label text="Formulario"><font><Font name="System Bold" size="16.0" /></font></Label>
+                                <Label text="Nombre Unidad:" />
+                                <TextField fx:id="txtNombreUnidad" promptText="Ej: Unidad, Kilogramo, Litro" />
+                                <HBox spacing="10.0" alignment="CENTER">
+                                    <Button fx:id="btnGuardar" onAction="#guardarUnidad" text="Guardar" style="-fx-background-color: #28a745; -fx-text-fill: white;" prefWidth="100.0"/>
+                                    <Button onAction="#cancelarEdicion" text="Cancelar" style="-fx-background-color: #6c757d; -fx-text-fill: white;" prefWidth="100.0"/>
+                                </HBox>
+                                <Label fx:id="lblMensaje" wrapText="true" />
+                            </children>
+                        </VBox>
+                        <TableView fx:id="tablaUnidades" HBox.hgrow="ALWAYS">
+                            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+                        </TableView>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>
